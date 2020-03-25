@@ -97,6 +97,60 @@ To verify the domain user SPN is correctly registered, use the Setspn -L command
 
 setspn –L yourdomain\SQLSA
 
+# Install SQL supporting components
+
+Install SQL Management Studio
+
+Install SQL Report Builder, Report Viewer, and SQLSysClrType
+
+Install SQL Server Report Service (if separate)
+
+# Configure SQL, SSRS and Pre-Create Config Manager Database
+Set up SQL memory for minimum of 8192 MB and maximum of 80% of available memory of the server
+
+## Pre-create Config Manager DB per excel spreadsheet
+
+Right click on Databases
+
+Select New Database
+
+Database name is "CM_<3 digit alpha numerics site code>
+
+Add more database according to excel spreadsheet --> CM_xxx>1, CM_xxx_2, CM_xxx_3, CM_xxx_4 and specify data location 
+
+Set Autogrowth/maxsize according to excel spreadsheet
+
+Verify that the file is located on your SQL Volume
+
+Change the database owner to SA. By default the owner will be the account which created the database.
+
+Change Database recovery model to simple
+
+## Configure SQL Server Reporting Service
+
+Configure SQL Server Reporting Service with default set up and create new DB
+
+Change Database recovery model to simple
+
+## Set SQL Communication
+
+Make sure TCP/IP property of SQL server network configuration --> Protocol for MSSQLSERVER specify TCP port 1433 for all sections
+
+# Install required feature for Config Manager
+
+Use below PowerShell to enable all required features on Config Manager server.
+
+Add-WindowsFeature Web-Windows-Auth,Web-ISAPI-Ext,Web-Metabase,Web-WMI,BITS,RDC,NET-Framework-Features,Web-Asp-Net,Web-Asp-Net45,NET-HTTP-Activation,NET-Non-HTTP-Activ,Web-Static-Content,Web-Default-Doc,Web-Dir-Browsing,Web-Http-Errors,Web-Http-Redirect,Web-App-Dev,Web-Net-Ext,Web-Net-Ext45,Web-ISAPI-Filter,Web-Health,Web-Http-Logging,Web-Log-Libraries,Web-Request-Monitor,Web-HTTP-Tracing,Web-Security,Web-Filtering,Web-Performance,Web-Stat-Compression,Web-Mgmt-Console,Web-Scripting-Tools,Web-Mgmt-Compat
+
+# Install ADK 10, MDT, and WinPE Addon
+
+Install ADK 10, MDT , and WinPE addon - required prior download of offline files if internet connection is not available
+
+# Enable WSUS role
+
+Enable WSUS role with SQL connectivity
+
+# Install System Center Configuration Manager
 
 
 
