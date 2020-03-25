@@ -79,6 +79,8 @@ Assign the following component to these disks:
 5) SQL TempDB Log   --> J:\
 6) SQL Backup       --> F:\
 
+Sizing TempDB and TempDB log during SQL installation per excel spreadsheet recommendation
+
 # SPN Creation
 
 When you configure SQL Server to use the local system account, a Service Principal Name (SPN) for the account is automatically created in Active Directory Domain Services. When the local system account is not in use, you must manually register the SPN for the SQL Server service account.
