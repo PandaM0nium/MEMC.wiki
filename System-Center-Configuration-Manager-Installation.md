@@ -152,10 +152,23 @@ Enable WSUS role with SQL connectivity
 
 # Install System Center Configuration Manager
 
+Place "NO_SMS_ON_DRIVE.SMS" file on drive C:, F:, G:, H:, I:, J:, K:, L:, M: to prevent installer placing content lib on those drives
+
+Install Config Manager
+
+Download System Center Configuration Manager toolkit from https://www.microsoft.com/en-us/download/details.aspx?id=50012
+
+Install ConfigMgrTools.msi and run ContentLibraryTransfer.exe from C:\Program Files (x86)\ConfigMgr2012 Toolkit R2\ServerTools folder  -- ContentLibraryTransfer.exe -SourceDrive <> -DestinationDrive <> to move ContentLib to M:\
+
+# Enable Software Update Point role
+
+Monitor COMPMON.log, HMAN.log
+
+Adjust IIS --> WSUS App pool queue length to 3000 and private memory to 0 per https://www.anoopcnair.com/best-practices-related-iis-sccm-sup-wsus-setup/
 
 
+# Enable Reporting Service Point role
 
-
-
+monitor SRSRP.log, SRSRPSETUP.log, SRSRPMSI.log
 
 
