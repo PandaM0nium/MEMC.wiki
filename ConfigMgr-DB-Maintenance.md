@@ -4,3 +4,66 @@ The SQL Server Maintenance Solution comprises scripts for running backups, integ
 
 Information from ola.hallengren.com [here](https://ola.hallengren.com/)
 
+Download MaintenanceSolution.sql from GitHub [here](https://github.com/olahallengren/sql-server-maintenance-solution)
+
+You can check for SQL fragmentation using this T-SQL: sp_helpdb - to get database id (dbid)
+
+      select * from sys.dm_db_index_physical_stats (7,DEFAULT,DEFAULT,DEFAULT,DEFAULT)
+
+      where page_count > 1000
+
+      order by avg_fragmentation_in_percent desc
+
+This will give you the avg_fragmentation_in_percent column. You can use this to compare before/after running the Ola Hallengren maintenance scripts.
+
+# Preparation
+
+## Create dynamic collection for SQL Server in the environment by using this WQL query
+
+      select SMS_R_SYSTEM.ResourceID,SMS_R_SYSTEM.ResourceType,SMS_R_SYSTEM.Name,SMS_R_SYSTEM.SMSUniqueIdentifier,SMS_R_SYSTEM.ResourceDomainORWorkgroup,SMS_R_SYSTEM.Client from SMS_R_System
+
+      where SMS_R_System.SystemRoles = "SMS SQL Server"
+
+Disable all existing SQL maintenance jobs (if exist) but not backup up (if exist)
+
+Ensure SQL Server agent service is set to start automatically and running
+
+
+## Prepare scripts
+
+Allocate/create network share to host SQL maintenance script and PowerShell script
+
+Copy  MaintenanceSolution.sql and Deploy-SQLMaintScript.ps1 to the network share
+
+Copy PowerShell SQL module from PowerShell Gallery to the same network share
+
+Modify Deploy-SQLMaintScript with the following change
+
+      Line 32 - $OlaHallengrenScriptLocation = <UNC path to MaintenanceSolution.sql>
+
+      Line 37 - $SQLServerPoshModule = <UNC path to SqlServer Module .psm1>
+
+      Line 45 - $SQLJobsConfig array = Modify per your environment
+
+# Deployment
+
+Create new Configuration Item with Deploy-SQLMaintSript.ps1 as a discovery script
+
+      PowerShell_script::SQLMaintScript_Compliance
+
+      Type: Script, Data type: String
+
+Add dummy compliance rule
+
+      Rule type: Existential, The specified script return at least one value
+
+Create new configuration baseline consisting of above configuration item
+
+Deploy the baseline to SQL collection
+
+
+
+
+
+
+
