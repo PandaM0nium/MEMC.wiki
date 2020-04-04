@@ -16,9 +16,11 @@ You can check for SQL fragmentation using this T-SQL: sp_helpdb - to get databas
 
 This will give you the avg_fragmentation_in_percent column. You can use this to compare before/after running the Ola Hallengren maintenance scripts.
 
-# Preparation
 
-## Create dynamic collection for SQL Server in the environment by using this WQL query
+# Using Configuration Baseline deployment
+## Preparation
+
+### Create dynamic collection for SQL Server in the environment by using this WQL query
 
       select SMS_R_SYSTEM.ResourceID,SMS_R_SYSTEM.ResourceType,SMS_R_SYSTEM.Name,SMS_R_SYSTEM.SMSUniqueIdentifier,SMS_R_SYSTEM.ResourceDomainORWorkgroup,SMS_R_SYSTEM.Client from SMS_R_System
 
@@ -29,7 +31,7 @@ Disable all existing SQL maintenance jobs (if exist) but not backup up (if exist
 Ensure SQL Server agent service is set to start automatically and running
 
 
-## Prepare scripts
+### Prepare scripts
 
 Allocate/create network share to host SQL maintenance script and PowerShell script
 
@@ -45,7 +47,7 @@ Modify Deploy-SQLMaintScript with the following change
 
       Line 45 - $SQLJobsConfig array = Modify per your environment
 
-# Deployment
+### Deployment
 
 Create new Configuration Item with Deploy-SQLMaintSript.ps1 as a discovery script
 
@@ -69,7 +71,71 @@ Thing to note
 
       CIAgent.log in %SystemRoot%\CCM\Logs folder in client machine can be used to monitor the CI/CB deployment
 
+# Manually run the script
+
+Open SQL Management Studio
+
+Open MaintenanceSolution.sql
+
+Modify @BackupDirectory to proper backup location
+
+Modify @OutputFileDirectory to proper location
+
+Modify @CleanupTime to the number of hours which the backup files are to be deleted
+
+Execute MaintenanceSolution.sql
+
 # Verification
+
+Open SQL Management Studio
+
+Navigate to SQL Server Agent in Object Explorer
+
+Verify existence of the following jobs
+
+      CommandLog Cleanup
+
+      DatabaseBackup - SYSTEM_DATABASES - FULL
+
+      DatabaseBackup - USER_DATABASES - DIFF
+
+      DatabaseBackup - USER_DATABASES - FULL
+
+      DatabaseBackup - USER_DATABASES - LOG
+
+      DatabaseIntegrityCheck - SYSTEM_DATABASES
+
+      DatabaseIntegrityCheck - USER_DATABASES
+
+      IndexOptimize - USER_DATABASES
+
+      Output File Cleanup
+
+      sp_delete_backuphistory
+
+      sp_purge_jobhistory
+
+      syspolicy_purge_history
+
+# Perform first backup and schedule maintenance
+
+Start job "DatabaseBackup - USER_DATABASES - FULL"
+
+Verify completion of Database backup
+
+Start job "DatabaseBackup - USER_DATABASES - LOG"
+
+Verify completion of Database backup
+
+Start job "IndexOptimize - USER_DATABASES"
+
+Schedule "DatabaseBackup - USER_DATABASES - FULL" for the interval align with disaster recovery plan
+
+Schedule "DatabaseBackup - USER_DATABASES - LOG" for the interval align with disaster recovery plan (should be the same interval as above DIFF backup
+
+Schedule "Output File Cleanup" for a monthly interval to clean up output log files
+
+
 
 
 
