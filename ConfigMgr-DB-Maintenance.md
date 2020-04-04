@@ -61,7 +61,13 @@ Create new configuration baseline consisting of above configuration item
 
 Deploy the baseline to SQL collection
 
-Configuration baseline compliance evaluation setting is in the client settings --> Compliance Settings :: Default is every 3 days
+Thing to note
+
+      PowerShell script setting in Client setting need to be set to Bypass because our script is not signed. If not set to Bypass the Configuration baseline will fail with Error: 0x87d00327 - Setting Discovery Error - Script is not signed
+
+      Configuration baseline compliance evaluation setting is in the client settings --> Compliance Settings :: Default is every 3 days
+
+      CIAgent.log in %SystemRoot%\CCM\Logs folder in client machine can be used to monitor the CI/CB deployment
 
 # Verification
 
