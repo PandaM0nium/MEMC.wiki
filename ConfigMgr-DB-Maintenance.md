@@ -61,6 +61,10 @@ Create new configuration baseline consisting of above configuration item
 
 Deploy the baseline to SQL collection
 
+Configuration baseline compliance evaluation setting is in the client settings --> Compliance Settings :: Default is every 3 days
+
+# Verification
+
 
 
 
