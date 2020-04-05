@@ -7,3 +7,5 @@ Content links
 [Clean ConfigMgr Client cache](https://github.com/PandaM0nium/MEMC/wiki/Clean-ConfigMgr-Client-Cache/_edit)
 
 [Config Mgr Backup](https://github.com/PandaM0nium/MEMC/wiki/ConfigMgr-backup)
+
+[ConfigMgr WQL Query lists](https://github.com/PandaM0nium/MEMC/wiki/ConfigMgr-WQL-collections)
