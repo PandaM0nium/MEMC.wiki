@@ -1,5 +1,7 @@
 Content links
 
+[ConfigMgr resources](https://github.com/PandaM0nium/MEMC/wiki/~-ConfigMgr-good-resources)
+
 [ConfigMgr Installation ](https://github.com/PandaM0nium/MEMC/wiki/System-Center-Configuration-Manager-Installation)
 
 [ConfigMgr DB Maintenance](https://github.com/PandaM0nium/MEMC/wiki/ConfigMgr-DB-Maintenance)
